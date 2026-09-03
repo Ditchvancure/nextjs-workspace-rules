@@ -1,0 +1,12 @@
+{
+  "name": "trpc-nextjs-skill-tools",
+  "version": "2.1.3",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check-trpc-nextjs.mjs --json",
+    "check:strict": "node scripts/check-trpc-nextjs.mjs --strict",
+    "check:schema": "node scripts/check-trpc-nextjs.mjs --schema"
+  }
+}
