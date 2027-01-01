@@ -16,10 +16,10 @@ Production Next.js App Router engineering covering awaited `params`/`searchParam
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/nextjs/scripts/check-nextjs.mjs --json || node "$HOME/.agents/skills/nextjs/scripts/check-nextjs.mjs" --json || node "%USERPROFILE%/.agents/skills/nextjs/scripts/check-nextjs.mjs" --json || node .claude/skills/nextjs/scripts/check-nextjs.mjs --json || node .cursor/skills/nextjs/scripts/check-nextjs.mjs --json
+node .agents/skills/nextjs/scripts/check-nextjs.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/nextjs/scripts/check-nextjs.mjs`, `.claude/skills/nextjs/scripts/check-nextjs.mjs`, `.cursor/skills/nextjs/scripts/check-nextjs.mjs` and global `-g` installs at `~/.agents/skills/nextjs/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/nextjs/scripts/check-nextjs.mjs --json` or `node .cursor/skills/nextjs/scripts/check-nextjs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-nextjs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
