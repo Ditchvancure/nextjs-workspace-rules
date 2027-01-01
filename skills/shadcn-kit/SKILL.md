@@ -4,7 +4,7 @@ description: "Production shadcn/ui design-system kit composing Radix UI accessib
 license: MIT
 metadata:
   category: "Design Systems & Accessible UI"
-  version: "2.1.3"
+  version: "2.4.0"
 ---
 
 # shadcn Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating Tailwind utility conflicts and inconsistent focus rings using `clsx` + `tailwind-merge`
 - Standardizing semantic color tokens (`bg-background`, `text-foreground`, `bg-destructive`) for clean light/dark theming
 - Preserving full ARIA dialog focus trapping, `Escape` dismissal, and `asChild` polymorphic composition
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-shadcn-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json || node .claude/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json || node .cursor/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs`, `.claude/skills/shadcn-kit/scripts/check-shadcn-kit.mjs`, or `.cursor/skills/shadcn-kit/scripts/check-shadcn-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

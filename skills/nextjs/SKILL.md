@@ -4,7 +4,7 @@ description: "Production Next.js App Router engineering covering awaited `params
 license: MIT
 metadata:
   category: "Frontend Frameworks"
-  version: "2.1.3"
+  version: "2.4.0"
 ---
 
 # Next.js
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating sequential request waterfalls via parallel `Promise.all` fetches and granular `<Suspense>` streaming
 - Configuring deterministic cache lifetimes with `next: { revalidate, tags }` and targeted `revalidateTag` invalidation
 - Keeping interactive client leaf islands small while enforcing server-only data access boundaries
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/nextjs/scripts/check-nextjs.mjs --json || node .claude/skills/nextjs/scripts/check-nextjs.mjs --json || node .cursor/skills/nextjs/scripts/check-nextjs.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/nextjs/scripts/check-nextjs.mjs`, `.claude/skills/nextjs/scripts/check-nextjs.mjs`, or `.cursor/skills/nextjs/scripts/check-nextjs.mjs`.)*
 
 ## Architecture & Implementation Rules
 
