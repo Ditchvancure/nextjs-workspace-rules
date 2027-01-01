@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Ditchvancure/nextjs-workspace-rules (edition 56f2ab116cfa)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "vercel";
 const SKILL_TITLE = "Vercel";

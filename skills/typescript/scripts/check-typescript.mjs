@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Ditchvancure/nextjs-workspace-rules (edition 45a03e7301c7)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "typescript";
 const SKILL_TITLE = "TypeScript";

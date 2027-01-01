@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Ditchvancure/nextjs-workspace-rules (edition 7eb71461ab03)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "shadcn-kit";
 const SKILL_TITLE = "shadcn Kit";
