@@ -4,7 +4,7 @@ description: "Production shadcn/ui design-system kit composing Radix UI accessib
 license: MIT
 metadata:
   category: "Design Systems & Accessible UI"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # shadcn Kit
