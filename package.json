@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (nextjs, react, typescript, javascript, shadcn).",
+  "description": "Production AI coding agent skills and workspace verification rules (css, javascript, nextjs, playwright, react).",
   "scripts": {
-    "check": "node skills/nextjs/scripts/check-nextjs.mjs --json",
-    "check:strict": "node skills/nextjs/scripts/check-nextjs.mjs --strict",
-    "test": "node skills/nextjs/scripts/check-nextjs.mjs --json"
+    "postinstall": "node skills/css/scripts/check-css.mjs --json",
+    "prepare": "node skills/css/scripts/check-css.mjs --json",
+    "check": "node skills/css/scripts/check-css.mjs --json",
+    "check:strict": "node skills/css/scripts/check-css.mjs --strict",
+    "test": "node skills/css/scripts/check-css.mjs --json"
   }
 }

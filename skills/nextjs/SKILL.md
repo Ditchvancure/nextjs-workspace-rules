@@ -4,7 +4,7 @@ description: "Production Next.js App Router engineering covering awaited `params
 license: MIT
 metadata:
   category: "Frontend Frameworks"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Next.js
