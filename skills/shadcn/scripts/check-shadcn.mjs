@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Ditchvancure/nextjs-shadcn-tailwind-skills (edition e371014a5385)
 import fs from 'node:fs';
 import path from 'node:path';
+import minimist from 'minimist';
 
 const SKILL_SLUG = "shadcn";
 const SKILL_TITLE = "shadcn Kit";
@@ -26,28 +27,14 @@ const RADIX_DIALOG_TITLE_AND_DESCRIPTION_ACCESSIBILITY_RE = /<RadixDialog\.Conte
 const NO_DIALOG_CONTENT_WITHOUT_TITLE_IN_SHADCN_HYGIENE_ANTI_RE = /style=\{\{\s*backgroundColor\s*:\s*['\"]#[0-9a-fA-F]{3,6}['\"]/;
 
 function parseArgs(argv) {
-  let json = false;
-  let strict = false;
-  let schema = false;
-  let cwd = process.cwd();
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--json') {
-      json = true;
-    } else if (arg === '--strict') {
-      strict = true;
-    } else if (arg === '--schema') {
-      schema = true;
-    } else if (arg === '--cwd' && i + 1 < argv.length) {
-      cwd = path.resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg.startsWith('--cwd=')) {
-      cwd = path.resolve(arg.slice('--cwd='.length));
-    } else if (!arg.startsWith('-')) {
-      cwd = path.resolve(arg);
-    }
-  }
-  return { json, strict, schema, cwd };
+  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
+  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
+  return {
+    json: Boolean(parsed.json),
+    strict: Boolean(parsed.strict),
+    schema: Boolean(parsed.schema),
+    cwd: path.resolve(String(rawCwd)),
+  };
 }
 
 function resolveWorkspaceRoot(inputDir) {
