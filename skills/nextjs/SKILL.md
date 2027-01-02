@@ -1,6 +1,6 @@
 ---
 name: nextjs
-description: "Production Next.js App Router engineering covering awaited `params`/`searchParams`, parallel server data fetching, tag-based cache revalidation, streaming `<Suspense>` boundaries, and dynamic SEO metadata."
+description: "Production Next.js App Router engineering covering awaited `params`/`searchParams`, parallel server data fetching, tag-based cache revalidation, streaming `<Suspense>` boundaries, and dynamic SEO metadata (run `node .agents/skills/nextjs/scripts/check-nextjs.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Frontend Frameworks"

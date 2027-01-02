@@ -1,6 +1,6 @@
 ---
 name: shadcn-kit
-description: "Production shadcn/ui design-system kit composing Radix UI accessibility primitives, typed `cva` variant matrices, conflict-free `tailwind-merge` class merging, and semantic CSS custom-property tokens."
+description: "Production shadcn/ui design-system kit composing Radix UI accessibility primitives, typed `cva` variant matrices, conflict-free `tailwind-merge` class merging, and semantic CSS custom-property tokens (run `node .agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Design Systems & Accessible UI"
