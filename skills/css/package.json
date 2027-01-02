@@ -8,5 +8,8 @@
     "check": "node scripts/check-css.mjs --json",
     "check:strict": "node scripts/check-css.mjs --strict",
     "check:schema": "node scripts/check-css.mjs --schema"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
   }
 }
