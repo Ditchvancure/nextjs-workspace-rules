@@ -8,5 +8,8 @@
     "check": "node scripts/check-shadcn.mjs --json",
     "check:strict": "node scripts/check-shadcn.mjs --strict",
     "check:schema": "node scripts/check-shadcn.mjs --schema"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
   }
 }
