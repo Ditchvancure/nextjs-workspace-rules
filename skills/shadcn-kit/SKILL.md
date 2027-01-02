@@ -1,6 +1,6 @@
 ---
 name: shadcn-kit
-description: "Production shadcn/ui design-system kit composing Radix UI accessibility primitives, typed `cva` variant matrices, conflict-free `tailwind-merge` class merging, and semantic CSS custom-property tokens (run `node .agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production shadcn/ui design-system kit composing Radix UI accessibility primitives, typed `cva` variant matrices, conflict-free `tailwind-merge` class merging, and semantic CSS custom-property tokens."
 license: MIT
 metadata:
   category: "Design Systems & Accessible UI"
@@ -11,15 +11,19 @@ metadata:
 
 Production shadcn/ui design-system kit composing Radix UI accessibility primitives, typed `cva` variant matrices, conflict-free `tailwind-merge` class merging, and semantic CSS custom-property tokens.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-shadcn-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Ditchvancure/nextjs-workspace-rules@shadcn-kit -y && node .agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs`, `.cursor/skills/shadcn-kit/scripts/check-shadcn-kit.mjs`, or `.claude/skills/shadcn-kit/scripts/check-shadcn-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json` or `node .cursor/skills/shadcn-kit/scripts/check-shadcn-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-shadcn-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
