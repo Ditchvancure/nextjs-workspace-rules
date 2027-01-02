@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 8 domain-specific Agent Skills (`nextjs`, `react`, `typescript`, `shadcn`, `tailwind`, `vite`, `vercel`, `playwright`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 10 domain-specific Agent Skills (`nextjs`, `react`, `typescript`, `javascript`, `shadcn`, `tailwind`, `vite`, `vercel`, `playwright`, `css`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 

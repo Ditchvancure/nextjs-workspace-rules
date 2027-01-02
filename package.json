@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (nextjs, react, typescript, shadcn, tailwind).",
+  "description": "Production AI coding agent skills and workspace verification rules (nextjs, react, typescript, javascript, shadcn).",
   "scripts": {
     "check": "node skills/nextjs/scripts/check-nextjs.mjs --json",
     "check:strict": "node skills/nextjs/scripts/check-nextjs.mjs --strict",

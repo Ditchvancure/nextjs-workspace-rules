@@ -11,15 +11,15 @@ metadata:
 
 Production shadcn/ui design-system kit composing Radix UI accessibility primitives, typed `cva` variant matrices, conflict-free `tailwind-merge` class merging, and semantic CSS custom-property tokens.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-shadcn.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/shadcn/scripts/check-shadcn.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/shadcn/scripts/check-shadcn.mjs --json` (or `node .cursor/skills/shadcn/scripts/check-shadcn.mjs --json` / `node .claude/skills/shadcn/scripts/check-shadcn.mjs --json`, or resolve `scripts/check-shadcn.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/shadcn/scripts/check-shadcn.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/shadcn`, `~/.claude/skills/shadcn`, `.cursor/skills/shadcn/scripts/check-shadcn.mjs`, or `.claude/skills/shadcn/scripts/check-shadcn.mjs`, execute `node "<skill-folder-path>/scripts/check-shadcn.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/shadcn/scripts/check-shadcn.mjs --strict` to verify all baseline gates pass before finalizing.
 

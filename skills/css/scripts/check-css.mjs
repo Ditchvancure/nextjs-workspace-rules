@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-css.mjs — Bespoke workspace & architecture diagnostic inspector for `css` (CSS)
 // Stack: Modern CSS / @layer Cascade Control, @container Queries, OKLCH Tokens & Logical Properties
-// Repository Baseline Suite: Ditchvancure/nextjs-workspace-rules (edition 1d59a3c6a994)
+// Repository Baseline Suite: Ditchvancure/nextjs-shadcn-tailwind-skills (edition cf5b83e4cf72)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "css";
 const SKILL_TITLE = "CSS";
 const STACK_LABEL = "Modern CSS / @layer Cascade Control, @container Queries, OKLCH Tokens & Logical Properties";
 const SCRIPT_NAME = "check-css.mjs";
-const REPO_BASELINE_SUITE = "Ditchvancure/nextjs-workspace-rules#css@1d59a3c6a994";
+const REPO_BASELINE_SUITE = "Ditchvancure/nextjs-shadcn-tailwind-skills#css@cf5b83e4cf72";
 const REFERENCE_TARGET_FILE = "src/styles/design-system.css";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const CONTAINER_QUERIES_LOGICAL_PROPS_AND_REDUCED_MOTION_RE = /\bcontainer\s*:\s
 const NO_IMPORTANT_HACKS_IN_COMPONENT_CSS_HYGIENE_ANTI_RE = /!\s*important\b/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {
