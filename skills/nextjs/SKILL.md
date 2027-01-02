@@ -68,7 +68,7 @@ interface ProductCard {
 const VALID_CATEGORY_RE = /^[a-z0-9-]{2,40}$/;
 
 async function fetchCategorySummary(category: string): Promise<CategorySummary | null> {
-  const res = await fetch(`${runtimeEnv.CATALOG_API_ORIGIN}/categories/${category}`, {
+  const res = await fetch(`${process.env.CATALOG_API_ORIGIN}/categories/${category}`, {
     next: { revalidate: 300, tags: [`category:${category}`] },
   });
   if (res.status === 404) return null;
@@ -77,7 +77,7 @@ async function fetchCategorySummary(category: string): Promise<CategorySummary |
 }
 
 async function CategoryProducts({ category, sort }: { category: string; sort: string }) {
-  const endpoint = `${runtimeEnv.CATALOG_API_ORIGIN}/categories/${category}/products?sort=${encodeURIComponent(sort)}`;
+  const endpoint = `${process.env.CATALOG_API_ORIGIN}/categories/${category}/products?sort=${encodeURIComponent(sort)}`;
   const res = await fetch(endpoint, { next: { revalidate: 60, tags: [`products:${category}`] } });
   if (!res.ok) throw new Error(`Products fetch failed (${res.status})`);
   const items = (await res.json()) as ProductCard[];
