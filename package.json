@@ -1,10 +1,10 @@
 {
-  "name": "@ditchvancure/nextjs-workspace-rules",
+  "name": "@ditchvancure/nextjs-shadcn-tailwind-skills",
   "version": "2.4.1",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (nextjs, react, typescript, trpc-nextjs, vercel).",
+  "description": "Production AI coding agent skills and workspace verification rules (nextjs, react, typescript, shadcn, tailwind).",
   "scripts": {
     "check": "node skills/nextjs/scripts/check-nextjs.mjs --json",
     "check:strict": "node skills/nextjs/scripts/check-nextjs.mjs --strict",

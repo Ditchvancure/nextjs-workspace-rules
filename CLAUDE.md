@@ -1,8 +1,8 @@
-# Nextjs Workspace Rules — Agent & Contributor Guide
+# Nextjs Shadcn Tailwind Skills — Agent & Contributor Guide
 
 ## Overview
 
-This repository provides 9 domain-specific Agent Skills (`nextjs`, `react`, `typescript`, `trpc-nextjs`, `vercel`, `shadcn-kit`, `javascript`, `playwright`, `css`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 8 domain-specific Agent Skills (`nextjs`, `react`, `typescript`, `shadcn`, `tailwind`, `vite`, `vercel`, `playwright`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 

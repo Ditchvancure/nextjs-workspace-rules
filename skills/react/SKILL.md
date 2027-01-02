@@ -4,7 +4,7 @@ description: "Production React 19 component engineering using concurrent transit
 license: MIT
 metadata:
   category: "Frontend Frameworks"
-  version: "2.4.1"
+  version: "2.4.4"
 ---
 
 # React
@@ -13,13 +13,13 @@ Production React 19 component engineering using concurrent transitions, deferred
 
 ## Quick Start & Implementation Workflow
 
-Install this skill and inspect the current workspace baseline:
+Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
 
 ```console
-npx -y skills add Ditchvancure/nextjs-workspace-rules@react -y && node .agents/skills/react/scripts/check-react.mjs --json
+node .agents/skills/react/scripts/check-react.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/react/scripts/check-react.mjs --json` (or `node .cursor/skills/react/scripts/check-react.mjs --json` / `node .claude/skills/react/scripts/check-react.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/react/scripts/check-react.mjs --json` (or `node .cursor/skills/react/scripts/check-react.mjs --json` / `node .claude/skills/react/scripts/check-react.mjs --json`, or resolve `scripts/check-react.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/react/scripts/check-react.mjs --strict` to verify all baseline gates pass before finalizing.
 

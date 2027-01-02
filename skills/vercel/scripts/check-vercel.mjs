@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-vercel.mjs — Bespoke workspace & architecture diagnostic inspector for `vercel` (Vercel)
 // Stack: Vercel Platform / @vercel/functions, Fluid Compute, CDN Cache Headers & HMAC Webhooks
-// Repository Baseline Suite: Ditchvancure/nextjs-workspace-rules (edition 56f2ab116cfa)
+// Repository Baseline Suite: Ditchvancure/nextjs-shadcn-tailwind-skills (edition 2b0e1636ce0b)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "vercel";
 const SKILL_TITLE = "Vercel";
 const STACK_LABEL = "Vercel Platform / @vercel/functions, Fluid Compute, CDN Cache Headers & HMAC Webhooks";
 const SCRIPT_NAME = "check-vercel.mjs";
-const REPO_BASELINE_SUITE = "Ditchvancure/nextjs-workspace-rules#vercel@56f2ab116cfa";
+const REPO_BASELINE_SUITE = "Ditchvancure/nextjs-shadcn-tailwind-skills#vercel@2b0e1636ce0b";
 const REFERENCE_TARGET_FILE = "src/app/api/webhooks/orders/route.ts";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -27,14 +26,28 @@ const WAIT_UNTIL_BACKGROUND_AUDIT_AND_NO_STORE_HEADERS_RE = /\bwaitUntil\s*\(\s*
 const NO_PUBLIC_CACHING_ON_WEBHOOK_ROUTES_HYGIENE_ANTI_RE = /Vercel-CDN-Cache-Control['\"]?\s*:\s*['\"]public,\s*s-maxage/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

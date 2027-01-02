@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-react.mjs — Bespoke workspace & architecture diagnostic inspector for `react` (React)
 // Stack: React 19 / TypeScript, Concurrent Transitions, Reducer State & Abortable Effects
-// Repository Baseline Suite: Ditchvancure/nextjs-workspace-rules (edition 354607d0385f)
+// Repository Baseline Suite: Ditchvancure/nextjs-shadcn-tailwind-skills (edition 605782d78ba8)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "react";
 const SKILL_TITLE = "React";
 const STACK_LABEL = "React 19 / TypeScript, Concurrent Transitions, Reducer State & Abortable Effects";
 const SCRIPT_NAME = "check-react.mjs";
-const REPO_BASELINE_SUITE = "Ditchvancure/nextjs-workspace-rules#react@354607d0385f";
+const REPO_BASELINE_SUITE = "Ditchvancure/nextjs-shadcn-tailwind-skills#react@605782d78ba8";
 const REFERENCE_TARGET_FILE = "src/components/CatalogFilterBar.tsx";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -27,14 +26,28 @@ const ACCESSIBLE_USE_ID_AND_ARIA_LIVE_STATUS_RE = /\buseId\s*\(\s*\)[\s\S]*?\bar
 const NO_UNTYPED_ANY_PROPS_OR_MISSING_EFFECT_CLEANUP_HYGIENE_ANTI_RE = /:\s*any\b|\bdangerouslySetInnerHTML\b/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {
